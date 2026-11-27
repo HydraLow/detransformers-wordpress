@@ -1,0 +1,471 @@
+/*
+Theme Name: Les Détransformers
+Theme URI: https://but1.mmi-iutsf.org/S1/2026_S1/groupe_j/index.html
+Author: Loïc PEINY – BUT MMI
+Description: Thème vitrine (Full Site Editing) de l'association Les Détransformers : apprendre à mieux manger en s'amusant. Palette vert / jaune / orange, titres en Freude, cartes « héros ».
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: detransformers
+*/
+
+/* =========================================================
+   1. Bases
+   ========================================================= */
+:root {
+	--dt-radius: 24px;
+	--dt-radius-sm: 16px;
+	--dt-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
+	--dt-green: #004236;
+	--dt-green-2: #0B4D41;
+	--dt-leaf: #4A8F4F;
+	--dt-yellow: #FFD54A;
+	--dt-orange: #FF8C5A;
+	--dt-cream: #FFFDF9;
+}
+
+html { scroll-behavior: smooth; }
+body { -webkit-font-smoothing: antialiased; }
+img { height: auto; }
+::selection { background: var(--dt-yellow); color: var(--dt-green); }
+
+:where(a, button, input, textarea, select):focus-visible {
+	outline: 3px solid var(--dt-yellow);
+	outline-offset: 3px;
+}
+
+/* Mot-clé surligné en jaune dans les titres (format « Surligner » de l'éditeur) */
+mark.has-inline-color { background: transparent; }
+
+/* =========================================================
+   2. En-tête
+   ========================================================= */
+.dt-header {
+	position: sticky;
+	top: 0;
+	z-index: 50;
+	background: rgba(0, 66, 54, 0.94);
+	backdrop-filter: saturate(140%) blur(8px);
+	border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.admin-bar .dt-header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .dt-header { top: 46px; } }
+
+.dt-header__inner { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+.dt-header .wp-block-site-logo img { width: 150px; max-width: 38vw; height: auto; display: block; }
+
+.dt-nav .wp-block-navigation-item__content {
+	padding: 0.55rem 1rem;
+	border-radius: 999px;
+	color: #fff;
+	transition: background-color .2s ease, color .2s ease;
+}
+.dt-nav .wp-block-navigation-item__content:hover,
+.dt-nav .current-menu-item > .wp-block-navigation-item__content {
+	background: rgba(255, 255, 255, 0.12);
+	color: var(--dt-yellow);
+}
+.dt-nav .dt-nav-cta > .wp-block-navigation-item__content {
+	background: var(--dt-orange);
+	color: var(--dt-green);
+}
+.dt-nav .dt-nav-cta > .wp-block-navigation-item__content:hover {
+	background: var(--dt-yellow);
+	color: var(--dt-green);
+}
+/* Menu mobile plein écran */
+.dt-nav .wp-block-navigation__responsive-container.is-menu-open {
+	background: var(--dt-green) !important;
+	color: #fff !important;
+	padding: 1.5rem;
+}
+.dt-nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container {
+	gap: 0.6rem;
+	font-size: 1.35rem;
+}
+.dt-nav .wp-block-navigation__responsive-container-open,
+.dt-nav .wp-block-navigation__responsive-container-close { color: #fff; }
+
+/* =========================================================
+   3. Sections
+   ========================================================= */
+.dt-section {
+	padding-top: clamp(3.5rem, 8vw, 6.5rem);
+	padding-bottom: clamp(3.5rem, 8vw, 6.5rem);
+	margin-block: 0 !important;
+}
+.dt-section--alt { background: var(--dt-green-2); }
+.dt-section--light { background: var(--dt-cream); color: var(--dt-green); }
+.dt-section--light :where(h1, h2, h3, h4) { color: var(--dt-green); }
+.dt-section--light a:where(:not(.wp-element-button)) { color: #2D6B3B; }
+.dt-section--leaf { background: var(--dt-leaf); }
+
+.dt-kicker {
+	display: inline-block;
+	font-weight: 800;
+	font-size: 0.85rem !important;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--dt-yellow);
+	margin-bottom: 0.4rem !important;
+}
+.dt-section--light .dt-kicker { color: #C2502A; }
+
+.dt-title-center { text-align: center; }
+.dt-kicker.dt-title-center { display: block; }
+.dt-lead {
+	font-size: 1.2rem;
+	max-width: 46rem;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	text-align: center;
+	color: #E6FFE2;
+}
+.dt-section--light .dt-lead { color: #2b4b43; }
+
+/* Formes organiques décoratives */
+.dt-blob { position: relative; overflow: hidden; }
+.dt-blob::before,
+.dt-blob::after {
+	content: "";
+	position: absolute;
+	border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%;
+	pointer-events: none;
+	z-index: 0;
+}
+.dt-blob::before { width: 420px; height: 420px; background: rgba(255, 213, 74, 0.08); top: -140px; right: -120px; }
+.dt-blob::after { width: 300px; height: 300px; background: rgba(255, 140, 90, 0.08); bottom: -120px; left: -100px; }
+.dt-blob > * { position: relative; z-index: 1; }
+
+/* =========================================================
+   4. Hero
+   ========================================================= */
+.dt-hero { padding-top: clamp(2.5rem, 6vw, 5rem); padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.dt-hero h1 { font-size: clamp(2.1rem, 5.6vw, 4.4rem); margin-top: 0.5rem; overflow-wrap: normal; }
+.dt-hero .dt-hero__text { font-size: 1.2rem; color: #E6FFE2; max-width: 34rem; }
+.dt-hero__img img,
+.dt-rounded img {
+	border-radius: 32px;
+	box-shadow: var(--dt-shadow);
+	width: 100%;
+	object-fit: cover;
+}
+.dt-hero__img img { aspect-ratio: 4 / 3.4; transform: rotate(1.5deg); }
+.dt-hero__badges { gap: 0.5rem !important; margin-top: 1.5rem !important; }
+.dt-hero__badges p {
+	margin: 0 !important;
+	padding: 0.35rem 0.9rem;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.1);
+	font-weight: 700;
+	font-size: 0.9rem;
+}
+
+.dt-page-hero { text-align: center; padding-top: clamp(3rem, 7vw, 5.5rem); padding-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.dt-page-hero h1 { font-size: clamp(2.3rem, 5vw, 3.8rem); }
+
+/* =========================================================
+   5. Boutons
+   ========================================================= */
+.wp-element-button,
+.wp-block-button__link {
+	transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+.wp-block-button__link:hover { transform: translateY(-2px); box-shadow: 0 10px 22px -10px rgba(0,0,0,.45); }
+
+.dt-btn--outline .wp-block-button__link {
+	background: transparent !important;
+	color: #fff !important;
+	border: 2px solid #fff;
+}
+.dt-btn--outline .wp-block-button__link:hover { background: #fff !important; color: var(--dt-green) !important; }
+.dt-section--light .dt-btn--outline .wp-block-button__link { color: var(--dt-green) !important; border-color: var(--dt-green); }
+.dt-section--light .dt-btn--outline .wp-block-button__link:hover { background: var(--dt-green) !important; color: #fff !important; }
+
+.dt-btn--orange .wp-block-button__link { background: var(--dt-orange); color: var(--dt-green); }
+.dt-btn--orange .wp-block-button__link:hover { background: var(--dt-yellow); }
+.dt-btn--green .wp-block-button__link { background: var(--dt-green); color: #fff; }
+.dt-btn--green .wp-block-button__link:hover { background: var(--dt-leaf); color: #fff; }
+
+/* =========================================================
+   6. Cartes
+   ========================================================= */
+.dt-cards { gap: clamp(1rem, 2.5vw, 1.75rem) !important; }
+.dt-card {
+	background: var(--dt-cream);
+	color: var(--dt-green);
+	border-radius: var(--dt-radius);
+	padding: 2rem 1.75rem 1.75rem !important;
+	box-shadow: var(--dt-shadow);
+	position: relative;
+	overflow: hidden;
+	height: 100%;
+	transition: transform .25s ease;
+}
+.dt-card::before {
+	content: "";
+	position: absolute;
+	inset: 0 0 auto 0;
+	height: 10px;
+	background: var(--dt-leaf);
+}
+.dt-card:hover { transform: translateY(-4px); }
+.dt-card :where(h3, h4) { color: #2D6B3B; margin-top: 0.25rem; }
+.dt-card p { margin-top: 0.5rem; }
+.dt-card a:where(:not(.wp-element-button)) { color: #2D6B3B; font-weight: 800; }
+.dt-card--orange::before { background: var(--dt-orange); }
+.dt-card--orange :where(h3, h4) { color: #C2502A; }
+.dt-card--yellow::before { background: var(--dt-yellow); }
+.dt-card--yellow :where(h3, h4) { color: #8A6A00; }
+.dt-card--dark { background: #1a1a1a; color: #fff; }
+.dt-card--dark::before { background: #7a1f1f; }
+.dt-card--dark :where(h3, h4) { color: #ff8c8c; }
+
+.dt-card__icon {
+	font-size: 2.2rem !important;
+	line-height: 1 !important;
+	margin: 0 0 0.5rem !important;
+}
+.dt-card__meta {
+	font-size: 0.85rem !important;
+	font-weight: 800;
+	color: #4A8F4F;
+	margin-top: 0.75rem !important;
+}
+.dt-card .wp-block-buttons { margin-top: 1.25rem; }
+.dt-card .wp-block-button__link { font-size: 0.9rem; padding: 0.65rem 1.25rem; }
+
+/* Grilles automatiques (cartes en colonnes) */
+.dt-grid { display: grid !important; gap: clamp(1rem, 2.5vw, 1.75rem); }
+.dt-grid--2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.dt-grid--3 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.dt-grid--4 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+.dt-grid--5 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+.dt-grid > * { margin: 0 !important; }
+
+/* =========================================================
+   7. Héros (mascottes)
+   ========================================================= */
+.dt-hero-card { text-align: center; padding-top: 1.25rem !important; }
+.dt-hero-card .wp-block-image { margin: 0 auto 0.5rem; }
+.dt-hero-card .wp-block-image img {
+	width: 100%;
+	max-width: 210px;
+	aspect-ratio: 1 / 1;
+	object-fit: contain;
+	transition: transform .35s ease;
+	filter: drop-shadow(0 12px 14px rgba(0,0,0,.18));
+}
+.dt-hero-card:hover .wp-block-image img { transform: translateY(-6px) rotate(-3deg) scale(1.03); }
+.dt-hero-card .dt-hero-card__role { font-weight: 800; font-size: 0.95rem; margin-top: 0 !important; }
+.dt-hero-card .dt-hero-card__quote { font-style: italic; opacity: .85; font-size: 0.95rem; }
+.dt-powers { font-size: 0.9rem; }
+
+/* =========================================================
+   8. Équipe
+   ========================================================= */
+.dt-member { text-align: center; padding: 0 0 1.5rem !important; }
+.dt-member::before { z-index: 2; }
+.dt-member .wp-block-image { margin: 0 0 1rem; }
+.dt-member .wp-block-image img {
+	width: 100%;
+	aspect-ratio: 1 / 1;
+	object-fit: cover;
+	object-position: center 25%;
+	display: block;
+}
+.dt-member :where(h3, p) { padding: 0 1.25rem; }
+.dt-member h3 { font-size: 1.3rem; margin-bottom: 0 !important; }
+.dt-member__role {
+	display: inline-block;
+	font-size: 0.75rem !important;
+	font-weight: 800;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #C2502A;
+	margin-top: 0.3rem !important;
+}
+
+/* =========================================================
+   9. Actualités (grille d'articles)
+   ========================================================= */
+.dt-news .wp-block-post-template { gap: clamp(1rem, 2.5vw, 1.75rem); }
+.dt-news .wp-block-post {
+	background: var(--dt-cream);
+	color: var(--dt-green);
+	border-radius: var(--dt-radius);
+	overflow: hidden;
+	box-shadow: var(--dt-shadow);
+	display: flex;
+	flex-direction: column;
+	transition: transform .25s ease;
+}
+.dt-news .wp-block-post:hover { transform: translateY(-4px); }
+.dt-news .wp-block-post-featured-image { margin: 0; }
+.dt-news .wp-block-post-featured-image img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.dt-news .wp-block-post-date { color: #C2502A; padding: 1.25rem 1.5rem 0; margin: 0; }
+.dt-news .wp-block-post-title { padding: 0.3rem 1.5rem 0; margin: 0; font-size: 1.4rem; }
+.dt-news .wp-block-post-title a { color: var(--dt-green); text-decoration: none; }
+.dt-news .wp-block-post-title a:hover { color: #2D6B3B; text-decoration: underline; }
+.dt-news .wp-block-post-excerpt { padding: 0.5rem 1.5rem 1.5rem; margin: 0; color: #2b4b43; }
+.dt-news .wp-block-post-excerpt__more-link { font-weight: 800; color: #2D6B3B; }
+.dt-news .wp-block-query-pagination { margin-top: 2rem; justify-content: center; }
+
+/* =========================================================
+   10. Article seul
+   ========================================================= */
+.dt-single__cover img {
+	width: 100%;
+	max-height: 520px;
+	object-fit: cover;
+	border-radius: 32px;
+	box-shadow: var(--dt-shadow);
+}
+.dt-single__content {
+	background: var(--dt-cream);
+	color: var(--dt-green);
+	border-radius: 32px;
+	padding: clamp(1.75rem, 5vw, 3.5rem) !important;
+	box-shadow: var(--dt-shadow);
+}
+.dt-single__content :where(h2, h3, h4) { color: var(--dt-green); }
+.dt-single__content h2 { font-size: 1.8rem; margin-top: 2.2rem; }
+.dt-single__content a:where(:not(.wp-element-button)) { color: #2D6B3B; }
+.dt-single__content ul { padding-left: 1.2rem; }
+.dt-single__content li::marker { color: #C2502A; }
+.dt-single__content .wp-block-image img { border-radius: var(--dt-radius-sm); }
+
+/* =========================================================
+   11. Contact & formulaire (Contact Form 7)
+   ========================================================= */
+.dt-form-card {
+	background: var(--dt-cream);
+	color: var(--dt-green);
+	border-radius: var(--dt-radius);
+	padding: clamp(1.5rem, 4vw, 2.5rem) !important;
+	box-shadow: var(--dt-shadow);
+}
+.dt-form-card h2 { color: var(--dt-green); font-size: 1.8rem; }
+.wpcf7 label { display: block; font-weight: 800; margin-bottom: 1rem; color: var(--dt-green); }
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 textarea {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin-top: 0.4rem;
+	padding: 0.85rem 1rem;
+	border: 2px solid #c1d6c0;
+	border-radius: 14px;
+	background: #fff;
+	font: inherit;
+	font-weight: 400;
+	color: var(--dt-green);
+	transition: border-color .2s ease, box-shadow .2s ease;
+}
+.wpcf7 textarea { min-height: 160px; resize: vertical; }
+.wpcf7 input:focus,
+.wpcf7 textarea:focus {
+	outline: none;
+	border-color: var(--dt-leaf);
+	box-shadow: 0 0 0 4px rgba(74, 143, 79, 0.2);
+}
+.wpcf7 input[type="submit"] {
+	background: var(--dt-orange);
+	color: var(--dt-green);
+	border: 0;
+	border-radius: 999px;
+	padding: 0.9rem 2.2rem;
+	font: inherit;
+	font-weight: 800;
+	cursor: pointer;
+	transition: transform .2s ease, background-color .2s ease;
+}
+.wpcf7 input[type="submit"]:hover { background: var(--dt-yellow); transform: translateY(-2px); }
+.wpcf7 .wpcf7-spinner { vertical-align: middle; }
+.wpcf7 form .wpcf7-response-output { border-radius: 12px; margin: 1rem 0 0; padding: 0.8rem 1rem; }
+.wpcf7-not-valid-tip { color: #b3261e; font-size: 0.85rem; }
+
+.dt-contact-info p { margin: 0.4rem 0 !important; }
+.dt-contact-info strong { color: var(--dt-yellow); }
+.dt-note { font-size: 0.85rem !important; opacity: 0.75; }
+
+/* =========================================================
+   12. Bandeau d'appel à l'action
+   ========================================================= */
+.dt-cta {
+	background: var(--dt-leaf);
+	border-radius: 36px;
+	padding: clamp(2rem, 6vw, 4rem) !important;
+	text-align: center;
+	box-shadow: var(--dt-shadow);
+}
+.dt-cta h2 { color: #fff; }
+.dt-cta .dt-lead { color: #fff; }
+.dt-cta .dt-card { text-align: left; }
+
+/* =========================================================
+   13. Pied de page
+   ========================================================= */
+.dt-footer {
+	background: #00362c;
+	border-top: 6px solid var(--dt-yellow);
+	padding-top: clamp(3rem, 7vw, 4.5rem);
+	padding-bottom: 1.5rem;
+	font-size: 0.97rem;
+}
+.dt-footer .wp-block-site-logo img { width: 170px; height: auto; display: block; }
+.dt-footer h4 {
+	font-size: 1.15rem;
+	color: var(--dt-yellow);
+	margin-bottom: 0.9rem;
+}
+.dt-footer p { margin: 0.35rem 0 !important; color: #E6FFE2; }
+.dt-footer a { color: #fff; text-decoration: none; }
+.dt-footer a:hover { color: var(--dt-yellow); text-decoration: underline; }
+.dt-footer .wp-block-social-links { margin-top: 1rem; }
+.dt-footer .wp-block-social-links .wp-social-link { background: var(--dt-yellow) !important; color: var(--dt-green) !important; }
+.dt-footer .wp-block-social-links .wp-social-link a { color: var(--dt-green) !important; }
+.dt-footer__bottom {
+	margin-top: 2.5rem !important;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	font-size: 0.85rem;
+	opacity: 0.85;
+}
+.dt-footer__bottom p { text-align: center; }
+
+/* =========================================================
+   14. Divers
+   ========================================================= */
+.dt-video .wp-block-embed__wrapper iframe { border-radius: var(--dt-radius); }
+.dt-quote {
+	border-left: 6px solid var(--dt-yellow);
+	padding-left: 1.25rem;
+	font-size: 1.2rem;
+	font-style: italic;
+}
+.dt-section--light .dt-quote { border-color: var(--dt-orange); }
+
+.dt-404 { text-align: center; }
+
+/* Animations discrètes : désactivées si l'utilisateur le demande */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* =========================================================
+   15. Responsive
+   ========================================================= */
+@media (max-width: 781px) {
+	.dt-hero { text-align: center; }
+	.dt-hero .dt-hero__text { margin-left: auto; margin-right: auto; }
+	.dt-hero .wp-block-buttons,
+	.dt-hero__badges { justify-content: center; }
+	.dt-hero__img img { transform: none; }
+	.dt-header .wp-block-site-logo img { width: 110px; }
+	.dt-footer .wp-block-columns { gap: 2rem; }
+}

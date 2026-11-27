@@ -1,0 +1,7 @@
+# Fichiers système
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Ne jamais publier la configuration WordPress (identifiants de base de données)
+wp-config.php
